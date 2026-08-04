@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>VaultQ by IntelX</title>
+
+    <!-- Google Fonts -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Bootstrap -->
+
+    <link
+        rel="stylesheet"
+        href="node_modules/bootstrap/dist/css/bootstrap.min.css">
+
+    <!-- Font Awesome -->
+
+    <link
+        rel="stylesheet"
+        href="node_modules/@fortawesome/fontawesome-free/css/all.min.css">
+
+    <!-- Custom CSS -->
+
+    <link
+        rel="stylesheet"
+        href="css/style.css">
+        <!-- Font Awesome -->
+
+         <link
+    rel="stylesheet"
+    href="css/login.css">
+
+</head>
+
+<body>
+
+<div id="login-screen">
+
+    <div class="auth-card">
+
+        <!-- Welcome Screen -->
+        <div id="welcomeView" class="auth-view">
+
+            <div class="login-logo">
+                <img
+                    src="assets/logo.png"
+                    class="login-logo-image"
+                    alt="VaultQ Logo">
+            </div>
+
+            <h1>VaultQ</h1>
+
+            <p class="subtitle">
+                Your secure password vault.
+            </p>
+
+            <button id="showLoginBtn" class="login-btn">
+    Unlock Vault
+</button>
+
+<button id="showSignupBtn" class="signup-btn">
+    Create Account
+</button>
+
+        </div>
+
+        <!-- Login -->
+<div id="loginView" class="auth-view hidden">
+
+    <h2>Login</h2>
+
+    <input
+        id="loginEmail"
+        type="email"
+        class="login-input"
+        placeholder="Email">
+
+    <div class="login-password-wrap">
+
+        <input
+            id="loginPassword"
+            type="password"
+            class="login-input"
+            placeholder="Password">
+
+        <button
+            id="toggleLoginPassword"
+            type="button"
+            class="login-eye-btn">
+            <i class="fas fa-eye"></i>
+        </button>
+
+    </div>
+
+    <button
+        id="loginBtn"
+        class="login-btn">
+        Login
+    </button>
+
+    <button
+    id="forgotPasswordBtn"
+    class="link-btn">
+    Forgot Password?
+    </button>
+
+    <button
+        id="backFromLogin"
+        class="link-btn">
+        ← Back
+    </button>
+
+</div>
+        <!-- Password Login -->
+
+
+        <!-- Signup -->
+        <div id="signupView" class="auth-view hidden">
+
+            <h2>Create Account</h2>
+
+            <input
+                id="signupEmail"
+                type="email"
+                class="login-input"
+                placeholder="Email">
+
+            <input
+                id="signupPassword"
+                type="password"
+                class="login-input"
+                placeholder="Password">
+
+            <input
+                id="confirmPassword"
+                type="password"
+                class="login-input"
+                placeholder="Confirm Password">
+                
+                <p class="auth-warning">
+
+⚠️ Remember your account password.
+
+You'll need it to sign in and recover your VaultQ account.
+
+</p>
+
+            <button
+                id="createAccountBtn"
+                class="login-btn">
+                Continue
+          </button>
+
+            <button
+                id="backFromSignup"
+                class="link-btn">
+                ← Back
+            </button>
+
+        </div>
+
+        <p
+            id="loginMessage"
+            class="login-message">
+        </p>
+
+    </div>
+
+</div>
+
+<div class="app">
+
+    <!-- ===========================
+         Sidebar
+    ============================ -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+
+            <img
+                src="assets/logo.png"
+                alt="VaultQ Logo"
+                class="logo-image">
+
+        </div>
+
+        <ul class="menu">
+
+            <li
+                class="menu-item active"
+                data-page="dashboard-page">
+
+                <i class="fas fa-chart-pie"></i>
+
+                <span>Dashboard</span>
+
+            </li>
+
+            <li
+                class="menu-item"
+                data-page="password-page">
+
+                <i class="fas fa-key"></i>
+
+                <span>Password Vault</span>
+
+            </li>
+
+            <li
+                class="menu-item"
+                data-page="files-page">
+
+                <i class="fas fa-folder-open"></i>
+
+                <span>File Vault</span>
+
+            </li>
+
+            <li
+                class="menu-item"
+                data-page="generator-page">
+
+                <i class="fas fa-wand-magic-sparkles"></i>
+
+                <span>Generator</span>
+
+            </li>
+
+            <li
+                class="menu-item"
+                data-page="ai-page">
+
+                <i class="fas fa-robot"></i>
+
+                <span>AI Assistant</span>
+
+            </li>
+
+            <li
+                class="menu-item"
+                data-page="settings-page">
+
+                <i class="fas fa-gear"></i>
+
+                <span>Settings</span>
+
+            </li>
+
+        </ul>
+
+    </aside>
+
+    <!-- ===========================
+         Main Content
+    ============================ -->
+
+    <main class="content">
+
+        <!-- ===========================
+             Dashboard
+        ============================ -->
+
+        <section
+            id="dashboard-page"
+            class="page">
+
+            <div class="hero">
+
+                <div>
+
+                    <h1 id="welcomeHeading">
+                        Welcome Back 👋
+                    </h1>
+
+                    <p class="hero-text">
+
+                        Your passwords and files are protected by VaultQ.
+
+                    </p>
+
+                </div>
+
+                <button
+    class="lock-btn"
+    id="lockVault">
+
+    <i class="fas fa-lock"></i>
+
+                    Lock Vault
+
+                </button>
+
+            </div>
+
+            <div class="dashboard-grid">
+
+                <div class="dashboard-card">
+
+                    <div class="card-icon">
+
+                        <i class="fas fa-shield-halved"></i>
+
+                    </div>
+
+                    <h3>Security Score</h3>
+
+                    <h2 id="securityScore">
+
+                        98%
+
+                    </h2>
+
+                    <div class="progress-bar">
+
+                        <div class="progress-fill"></div>
+
+                    </div>
+
+                </div>
+
+                <div class="dashboard-card">
+
+                    <div class="card-icon">
+
+                        <i class="fas fa-key"></i>
+
+                    </div>
+
+                    <h3>Passwords</h3>
+
+                    <h2 id="passwordCount">
+
+                        0
+
+                    </h2>
+
+                </div>
+
+                <div class="dashboard-card">
+
+                    <div class="card-icon">
+
+                        <i class="fas fa-folder"></i>
+
+                    </div>
+
+                    <h3>Files</h3>
+
+                    <h2 id="fileCount">
+
+                        0
+
+                    </h2>
+
+                </div>
+
+                <div class="dashboard-card">
+
+                    <div class="card-icon">
+
+                        <i class="fas fa-lock"></i>
+
+                    </div>
+
+                    <h3>Vault Status</h3>
+
+                    <h2 class="status-safe">
+
+                        Protected
+
+                    </h2>
+
+                </div>
+
+            </div>
+
+            <div class="bottom-grid">
+
+                <div class="recent-card">
+
+                    <h2>
+
+                        Recent Activity
+
+                    </h2>
+
+                    <div class="activity-list">
+
+                        <div class="activity-item">
+
+                            <i class="fab fa-google"></i>
+
+                            <span>Google Account</span>
+
+                        </div>
+
+                        <div class="activity-item">
+
+                            <i class="fab fa-github"></i>
+
+                            <span>GitHub</span>
+
+                        </div>
+
+                        <div class="activity-item">
+
+                            <i class="fab fa-steam"></i>
+
+                            <span>Steam</span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+                                <div class="quick-card">
+
+                    <h2>
+
+                        Quick Actions
+
+                    </h2>
+
+                    <div class="quick-buttons">
+
+                        
+                    <button
+    class="quick-btn"
+    id="quickAddPassword">
+
+    <i class="fas fa-plus"></i>
+
+    Add Password
+
+</button>
+
+                        <button
+    class="quick-btn"
+    id="quickGeneratePassword">
+
+    <i class="fas fa-wand-magic-sparkles"></i>
+                            Generate Password
+
+                        </button>
+
+                        <button
+    class="quick-btn"
+    id="quickLockVault">
+
+    <i class="fas fa-lock"></i>
+
+                            Lock Vault
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ===========================
+             Password Vault
+        ============================ -->
+
+        <section
+            id="password-page"
+            class="page hidden">
+
+            <h1>Password Vault</h1>
+
+            <div class="vault-card">
+
+                <input
+                    id="website"
+                    type="text"
+                    placeholder="Website">
+
+                <input
+                    id="username"
+                    type="text"
+                    placeholder="Username or Email">
+
+                <div class="password-input">
+
+                    <input
+                        id="password"
+                        type="password"
+                        placeholder="Password">
+
+                    <button
+                        id="togglePassword"
+                        type="button">
+
+                        <i class="fas fa-eye"></i>
+
+                    </button>
+
+                </div>
+
+                <button
+                    id="savePassword">
+
+                    <i class="fas fa-floppy-disk"></i>
+
+                    Save Password
+
+                </button>
+
+            </div>
+
+            <input
+                id="searchPassword"
+                type="text"
+                placeholder="Search passwords...">
+
+            <div id="passwordList"></div>
+
+        </section>
+
+        <!-- ===========================
+             File Vault
+        ============================ -->
+
+        <section
+            id="files-page"
+            class="page hidden">
+
+            <h1>File Vault</h1>
+
+            <div class="vault-card">
+
+                <button id="uploadFileBtn" class="file-upload-btn">
+                    <i class="fas fa-cloud-arrow-up"></i>
+                    Upload File
+                </button>
+
+                <p class="file-upload-hint">
+                    Files are encrypted before upload. Max 25MB per file.
+                </p>
+
+                <p id="uploadProgress" class="settings-message"></p>
+
+            </div>
+
+            <input
+                id="searchFiles"
+                type="text"
+                placeholder="Search files...">
+
+            <div id="fileList"></div>
+
+        </section>
+
+        <!-- ===========================
+             Password Generator
+        ============================ -->
+
+        <section
+            id="generator-page"
+            class="page hidden">
+
+            <h1>Password Generator</h1>
+
+            <div class="generator-card">
+
+                <button
+                    id="generatePassword">
+
+                    <i class="fas fa-bolt"></i>
+
+                    Generate Password
+
+                </button>
+
+                <h3 id="generatedPassword"></h3>
+
+            </div>
+
+        </section>
+
+        <!-- ===========================
+             AI Assistant
+        ============================ -->
+
+        <section
+            id="ai-page"
+            class="page hidden">
+
+            <h1>AI Assistant</h1>
+
+            <div class="coming-soon">
+
+                <i class="fas fa-robot"></i>
+
+                <h2>Coming Soon</h2>
+
+                <p>
+
+                    AI-powered security tips and password analysis will be available here.
+
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- ===========================
+             Settings
+        ============================ -->
+
+        <section
+            id="settings-page"
+            class="page hidden">
+
+            <h1>Settings</h1>
+
+            <!-- Account -->
+            <div class="settings-card">
+
+                <h2>Account</h2>
+
+                <div class="settings-row">
+                    <span class="settings-label">Email</span>
+                    <span id="settingsEmail" class="settings-value">—</span>
+                </div>
+
+                <div class="settings-row">
+                    <span class="settings-label">Account Created</span>
+                    <span id="settingsCreatedAt" class="settings-value">—</span>
+                </div>
+
+                <button id="openChangePassword" class="settings-btn">
+                    <i class="fas fa-key"></i>
+                    Change Password
+                </button>
+
+                <button id="settingsLogout" class="settings-btn">
+                    <i class="fas fa-right-from-bracket"></i>
+                    Logout
+                </button>
+
+            </div>
+
+            <!-- Change Password (hidden until opened) -->
+            <div id="changePasswordCard" class="settings-card hidden">
+
+                <h2>Change Password</h2>
+
+                <input
+                    id="newAccountPassword"
+                    type="password"
+                    class="login-input"
+                    placeholder="New Password">
+
+                <input
+                    id="confirmAccountPassword"
+                    type="password"
+                    class="login-input"
+                    placeholder="Confirm New Password">
+
+                <button id="submitChangePassword" class="settings-btn settings-btn-primary">
+                    Update Password
+                </button>
+
+                <button id="cancelChangePassword" class="link-btn">
+                    Cancel
+                </button>
+
+                <p id="changePasswordMessage" class="settings-message"></p>
+
+            </div>
+
+            <!-- Danger Zone -->
+            <div class="settings-card danger-zone">
+
+                <h2>Danger Zone</h2>
+
+                <p class="danger-zone-note">
+                    These actions are permanent and cannot be undone.
+                </p>
+
+                <button id="deleteAllPasswords" class="danger-btn">
+                    <i class="fas fa-trash"></i>
+                    Delete All Passwords
+                </button>
+
+                <button id="deleteAllFiles" class="danger-btn">
+                    <i class="fas fa-trash"></i>
+                    Delete All Files
+                </button>
+
+                <button id="signOutEverywhere" class="danger-btn">
+                    <i class="fas fa-power-off"></i>
+                    Sign Out Everywhere
+                </button>
+
+                <button id="deleteAccount" class="danger-btn">
+                    <i class="fas fa-user-slash"></i>
+                    Delete Account
+                </button>
+
+                <div id="deleteAccountConfirmCard" class="settings-card hidden" style="margin-top:14px; border-color:#7f1d1d;">
+
+                    <p class="danger-zone-note">
+                        Type <strong>DELETE</strong> to permanently delete your account.
+                        This removes your login, all saved passwords, and all files.
+                        This cannot be undone.
+                    </p>
+
+                    <input
+                        id="deleteAccountConfirmInput"
+                        type="text"
+                        class="login-input"
+                        placeholder="Type DELETE">
+
+                    <button id="confirmDeleteAccountBtn" class="danger-btn">
+                        Permanently Delete My Account
+                    </button>
+
+                    <button id="cancelDeleteAccountBtn" class="link-btn">
+                        Cancel
+                    </button>
+
+                </div>
+
+                <p id="dangerZoneMessage" class="settings-message"></p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<!-- File Preview Modal -->
+<div id="filePreviewModal" class="preview-modal hidden">
+
+    <div class="preview-modal-content">
+
+        <button id="closePreviewModal" class="preview-close-btn">
+            <i class="fas fa-xmark"></i>
+        </button>
+
+        <h3 id="previewFileName"></h3>
+
+        <div id="previewBody" class="preview-body"></div>
+
+    </div>
+
+</div>
+
+<script src="js/login.js"></script>
+<script src="js/app.js"></script>
+<script src="js/settings.js"></script>
+<script src="js/filevault-ui.js"></script>
+
+</body>
+
+</html>

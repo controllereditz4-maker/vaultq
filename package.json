@@ -1,0 +1,34 @@
+{
+  "name": "vaultiq",
+  "version": "0.1.0",
+  "description": "VaultIQ - AI Password Manager & Secure Vault",
+  "main": "main.js",
+  "author": "Krithik",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --win portable"
+  },
+  "devDependencies": {
+    "electron": "^38.0.0",
+    "electron-builder": "^26.0.12"
+  },
+  "dependencies": {
+    "@fortawesome/fontawesome-free": "^7.3.1",
+    "@supabase/supabase-js": "^2.112.0",
+    "bcryptjs": "^3.0.3",
+    "bootstrap": "^5.3.8",
+    "electron-store": "^10.1.0",
+    "uuid": "^11.1.0"
+  },
+  "build": {
+    "appId": "com.vaultiq.desktop",
+    "productName": "VaultIQ",
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "target": "portable"
+    }
+  }
+}

@@ -1,0 +1,171 @@
+/* =====================================
+   VaultQ Login Screen
+===================================== */
+
+#login-screen {
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(135deg, #0f172a, #111827);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: "Poppins", sans-serif;
+    z-index: 9999;
+}
+
+.auth-card {
+    width: 450px;
+    background: rgba(20, 27, 45, 0.95);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 18px;
+    padding: 40px;
+    box-shadow: 0 25px 60px rgba(0,0,0,.45);
+    backdrop-filter: blur(12px);
+}
+
+.login-title{
+    text-align:center;
+    color:#fff;
+    font-size:30px;
+    font-weight:700;
+    margin-bottom:8px;
+}
+
+.login-subtitle{
+    text-align:center;
+    color:#94a3b8;
+    margin-bottom:30px;
+}
+
+.login-input{
+    width:100%;
+    margin-bottom:18px;
+    padding:14px 16px;
+    border:none;
+    border-radius:10px;
+    background:#1e293b;
+    color:white;
+    font-size:15px;
+}
+
+.login-input:focus{
+    outline:none;
+    border:1px solid #3b82f6;
+}
+
+.login-password-wrap{
+    position:relative;
+    margin-bottom:18px;
+}
+
+.login-password-wrap .login-input{
+    margin-bottom:0;
+    padding-right:50px;
+}
+
+.login-eye-btn{
+    position:absolute;
+    right:14px;
+    top:50%;
+    transform:translateY(-50%);
+    background:none;
+    border:none;
+    cursor:pointer;
+    color:#94a3b8;
+    font-size:16px;
+}
+
+.login-eye-btn:hover{
+    color:#e2e8f0;
+}
+
+.login-btn{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:10px;
+    background:#2563eb;
+    color:white;
+    font-size:16px;
+    font-weight:600;
+    cursor:pointer;
+    transition:.25s;
+}
+
+.login-btn:hover{
+    background:#1d4ed8;
+}
+
+.signup-btn{
+    margin-top:12px;
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:10px;
+    background:#0f172a;
+    color:white;
+    cursor:pointer;
+    transition:.25s;
+}
+
+.signup-btn:hover{
+    background:#1e293b;
+}
+
+.login-message{
+    margin-top:18px;
+    text-align:center;
+    color:#ef4444;
+    min-height:20px;
+}
+.auth-view{
+    display:block;
+}
+
+.auth-view.hidden{
+    display:none;
+}
+
+.subtitle{
+    text-align:center;
+    color:#94a3b8;
+    margin-bottom:30px;
+}
+
+.link-btn{
+    width:100%;
+    margin-top:12px;
+    background:none;
+    border:none;
+    color:#60a5fa;
+    cursor:pointer;
+    font-size:15px;
+}
+
+.link-btn:hover{
+    text-decoration:underline;
+}
+
+.login-logo{
+    text-align:center;
+    font-size:70px;
+    color:#3b82f6;
+    margin:0 auto 20px;
+}
+
+.login-logo-image{
+    width:150px;
+    display:block;
+    margin:0 auto 20px;
+    user-select:none;
+}
+
+.auth-card h1,
+.auth-card h2{
+    color:white;
+    text-align:center;
+}
+
+.auth-card input{
+    margin-bottom:16px;
+}
